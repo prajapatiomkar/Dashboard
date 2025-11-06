@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 
 type Navigation = {
   path: string;
@@ -11,11 +11,7 @@ const navigations: Navigation[] = [
   { path: "/contact", label: "contact" },
   { path: "/settings", label: "settings" },
 ];
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardLayout() {
   return (
     <div className="flex">
       <div className="flex flex-col w-xs min-h-screen border-x-2 border-gray-200">
@@ -29,7 +25,9 @@ export default function DashboardLayout({
         </div>
         <div className="text-center bg-gray-200">Settings</div>
       </div>
-      <div className="flex-1 min-h-screen bor">{children}</div>
+      <div className="flex-1 min-h-screen bor">
+        <Outlet />
+      </div>
     </div>
   );
 }

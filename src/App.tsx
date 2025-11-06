@@ -9,46 +9,13 @@ import Settings from "./pages/Settings";
 export default function App() {
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          <DashboardLayout>
-            <Home />
-          </DashboardLayout>
-        }
-      />
-      <Route
-        path="/about"
-        element={
-          <DashboardLayout>
-            <About />
-          </DashboardLayout>
-        }
-      />
-      <Route
-        path="/contact"
-        element={
-          <DashboardLayout>
-            <Contact />
-          </DashboardLayout>
-        }
-      />
-      <Route
-        path="/help"
-        element={
-          <DashboardLayout>
-            <Help />
-          </DashboardLayout>
-        }
-      />
-      <Route
-        path="/settings"
-        element={
-          <DashboardLayout>
-            <Settings />
-          </DashboardLayout>
-        }
-      />
+      <Route element={<DashboardLayout />}>
+        <Route index element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/settings" element={<Settings />} />
+      </Route>
     </Routes>
   );
 }
